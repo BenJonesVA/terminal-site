@@ -2,7 +2,7 @@ version: '3.8'
 
 services:
   terminal:
-    build: .
+    image: ghcr.io/benjonesva/terminal-site:${TERMINAL_SITE_TAG:-latest}
     ports:
       - "8080:80"
     container_name: synth-district-terminal
@@ -27,5 +27,6 @@ services:
       DEFAULT_USER_FULLNAME: Synth District User
       DEFAULT_EMAIL: user@synthdistrict.dev
 
-    # For custom logo (ASCII art on login screen), edit js/config.js directly
+    # For custom logo (ASCII art on login screen), edit js/config.js and run
+    # docker compose -f docker-compose.yml -f docker-compose.build.yml up --build
     # Logo is too complex for environment variables (contains newlines and HTML)

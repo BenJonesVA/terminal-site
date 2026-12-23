@@ -43,8 +43,8 @@ Clone the repo and run with Docker:
 git clone https://github.com/rehatiel/terminal-site.git
 cd terminal-site
 
-# Start the Docker container
-docker-compose up
+# Start the published image
+docker compose up
 
 # Visit http://localhost:8080 in your browser
 ```
@@ -68,10 +68,10 @@ environment:
 
 Then run:
 ```bash
-docker-compose up
+docker compose up
 ```
 
-**Customizing the logo**: The ASCII art logo shown on login can be customized by editing `js/config.js` and modifying the `logo` field in the config. It supports HTML with color spans.
+**Customizing the logo**: The ASCII art logo shown on login can be customized by editing `js/config.js` and modifying the `logo` field in the config. It supports HTML with color spans. The published image has its own copy of this file, so build from your checkout to see the change (see [Docker](#docker)).
 
 For other non-Docker usage, edit `js/config.js` directly.
 
@@ -179,11 +179,19 @@ See `css/terminal.css` for full styling reference.
 
 ## Docker
 
-A `Dockerfile` and `docker-compose.yml` are included for serving via HTTP:
+`docker-compose.yml` runs the published image, `ghcr.io/benjonesva/terminal-site` (amd64 and arm64):
 
 ```bash
-docker-compose up
+docker compose up
 # Visit http://localhost:8080
+```
+
+To update, run `docker compose pull`. `latest` follows `main`, and each build is also tagged `sha-<short commit>`. Set `TERMINAL_SITE_TAG` in `.env` to pin a version.
+
+After changing the code, build from your checkout instead:
+
+```bash
+docker compose -f docker-compose.yml -f docker-compose.build.yml up --build
 ```
 
 ## Browser Support
